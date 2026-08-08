@@ -4,6 +4,7 @@ import RegistrationScreen from "./components/screens/RegistrationScreen";
 import MyDetailsScreen from "./components/screens/MyDetailsScreen";
 import RegStatusScreen from "./components/screens/RegStatusScreen";
 import RegCoordinatorsScreen from "./components/screens/RegCoordinatorsScreen";
+import DownloadOfficeScreen from "./components/screens/DownloadOfficeScreen";
 
 const appScreenRouter = createBrowserRouter([
     {
@@ -14,7 +15,8 @@ const appScreenRouter = createBrowserRouter([
             { path: "/my-details", element: <MyDetailsScreen /> },
             { path: "coord/my-details", element: <MyDetailsScreen /> },
             { path: "/reg-status", element: <RegStatusScreen /> },
-            { path: "/reg-coordinator", element: <RegCoordinatorsScreen />}
+            { path: "/reg-coordinator", element: <RegCoordinatorsScreen />},
+            { path: "/office", element: <DownloadOfficeScreen /> }
         ]
     },
 ])
