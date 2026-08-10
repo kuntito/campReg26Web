@@ -11,7 +11,6 @@
  */
 const requiredVariables = [
     "VITE_YC26_API_BASE_URL",
-    "VITE_OFFICE_LINK",
 ] as const;
 
 
