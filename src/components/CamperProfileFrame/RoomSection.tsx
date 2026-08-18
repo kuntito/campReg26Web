@@ -1,7 +1,16 @@
 import { VStack, Text } from "@chakra-ui/react"
-import ComingSoonText from "./ComingSoonText"
+import BlinkingText from "./ComingSoonText"
 
-const RoomSection = () => {
+interface Props {
+    genderName: string;
+    roomName: string | null;
+}
+
+const RoomSection = ({
+    genderName,
+    roomName
+}: Props) => {
+    const roomPrefix = genderName.toLowerCase() === 'male' ? "male hostel, " : "female hostel, "
     return (
         <VStack
             gap={"4px"}
@@ -14,7 +23,18 @@ const RoomSection = () => {
             >
                 Room
             </Text>
-            <ComingSoonText />
+            {
+                roomName == null 
+                    ? <BlinkingText text="about to arrive.."/>
+                    : (
+                        <Text
+                            color={"palette.room"}
+                        >
+                            {roomPrefix}{roomName}
+                        </Text>
+                    )
+            }
+            
         </VStack>
     )
 }

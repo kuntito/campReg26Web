@@ -1,5 +1,5 @@
 import { HStack, Text, VStack } from "@chakra-ui/react"
-import ComingSoonText from "./ComingSoonText";
+import BlinkingText from "./ComingSoonText";
 import Markdown from "react-markdown";
 import MarkdownContent from "../util/MarkdownContent";
 import JoinUnitGc from "./JoinUnitGc";
@@ -29,7 +29,7 @@ const UnitSection = ({
                 >
                     Unit Duties
                 </Text>
-                <ComingSoonText />
+                <BlinkingText />
             </VStack>
         );
     }

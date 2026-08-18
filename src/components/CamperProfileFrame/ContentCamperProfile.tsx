@@ -8,7 +8,7 @@ import appToastConfig from "../../config/toastConfig";
 import CamperProfileCard from "./CamperProfileCard";
 import { validateEmail } from "../../util/validateEmail";
 import AddPhoneNumberAction from "./AddPhoneNumberAction";
-import ComingSoonText from "./ComingSoonText";
+import BlinkingText from "./ComingSoonText";
 import { CardCoordinatorInfo } from "../CardCoordinatorInfo";
 
 const ContentCamperProfile = () => {

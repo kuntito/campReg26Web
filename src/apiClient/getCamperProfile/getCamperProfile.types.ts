@@ -11,6 +11,7 @@ export type CamperProfile = {
     isRegPhoneNumber: boolean;
     familyName: string | null;
     familyInfoMdText: string | null;
+    roomName: string | null;
 };
 
 

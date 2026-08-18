@@ -1,6 +1,6 @@
 import { VStack, Text, HStack, Box } from '@chakra-ui/react'
 import MarkdownContent from './util/MarkdownContent';
-import ComingSoonText from './CamperProfileFrame/ComingSoonText';
+import BlinkingText from './CamperProfileFrame/ComingSoonText';
 
 interface Props {
     nameCoordinator: String;
@@ -79,7 +79,7 @@ export const CardCoordinatorInfo = ({
                     >
                         your details are 
                     </Text>
-                    <ComingSoonText />
+                    <BlinkingText />
                 </HStack>
             )}
         </VStack>

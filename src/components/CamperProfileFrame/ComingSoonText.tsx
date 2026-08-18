@@ -1,6 +1,12 @@
 import { Text } from "@chakra-ui/react"
 
-const ComingSoonText = () => {
+interface Props {
+    text?: string
+}
+
+const BlinkingText = ({
+    text = "on the way..."
+}: Props) => {
     return (
         <Text
             color={"palette.skylar"}
@@ -14,9 +20,9 @@ const ComingSoonText = () => {
                 }
             }}
         >
-            on the way...
+            {text}
         </Text>
     )
 }
 
-export default ComingSoonText
+export default BlinkingText

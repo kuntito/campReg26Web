@@ -1,5 +1,5 @@
 import { VStack, Text } from "@chakra-ui/react"
-import ComingSoonText from "./ComingSoonText"
+import BlinkingText from "./ComingSoonText"
 import MarkdownContent from "../util/MarkdownContent";
 
 interface Props {
@@ -40,7 +40,7 @@ const CampFamilySection = ({
                     </MarkdownContent>
                 </VStack>
             )}
-            {!hasFamilyData && <ComingSoonText /> }
+            {!hasFamilyData && <BlinkingText /> }
         </VStack>
     )
 }

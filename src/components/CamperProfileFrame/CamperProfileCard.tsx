@@ -29,7 +29,10 @@ const CamperProfileCard = ({
                     familyName={profile.familyName}
                     familyInfoMdText={profile.familyInfoMdText}
                 />
-                <RoomSection />
+                <RoomSection
+                    genderName={profile.genderName}
+                    roomName={profile.roomName}
+                />
                 <UnitSection
                     unitDutiesMdText={profile.unitDutiesMdText}
                     unitGroupChatLink={profile.unitGroupChatLink}
