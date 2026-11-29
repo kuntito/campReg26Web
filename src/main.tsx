@@ -4,11 +4,12 @@ import { ChakraProvider } from '@chakra-ui/react'
 import appTheme from './appTheme';
 import { RouterProvider } from 'react-router-dom';
 import appScreenRouter from './appScreenRouter';
+import DownloadPage from './components/DownloadPage';
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
     <ChakraProvider theme={appTheme}>
-        <RouterProvider router={appScreenRouter} />
+        <DownloadPage />
     </ChakraProvider>
   </React.StrictMode>,
 )
