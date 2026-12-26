@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { VStack, useToast } from "@chakra-ui/react";
+import { Center, Text, VStack, useToast } from "@chakra-ui/react";
 import useAppStore from "../../state-mgmt/appStore";
 import { SurveyQuestion, IbadanBranch, SubmitSurveyResponseRequest } from "../../apiClient/survey.types";
 import appToastConfig from "../../config/toastConfig";
@@ -110,12 +110,34 @@ const SurveyFormContent = ({
             h={"100%"}
             justifyContent={"center"}
         >
+            <Center
+                h={"64px"}
+                px={"32px"}
+            >
+                <Text
+                    textAlign={"center"}
+                    color={"palette.room"}
+                >
+                    hello 👋, abundant lifer.<br/>we want to hear from you.
+                </Text>
+            </Center>
             <VStack
                 gap={"24px"}
                 justifyContent={"center"}
                 opacity={isSubmitting ? 0.5 : 1}
                 pointerEvents={isSubmitting ? "none" : "auto"}
+                flex={1}
+                mb={"32px"}
             >
+                {questions.map(q => (
+                    <TextAreaField
+                        key={q.questionId}
+                        label={q.questionText}
+                        value={formData.answers[q.questionId]}
+                        onValueChange={handleAnswerChange(q.questionId)}
+                        placeholder="speak your mind..."
+                    />
+                ))}
                 <DropdownField
                     label="your branch"
                     floatingLabel="branch"
@@ -129,15 +151,6 @@ const SurveyFormContent = ({
                         ibadanBranchId: id,
                     }))}
                 />
-                {questions.map(q => (
-                    <TextAreaField
-                        key={q.questionId}
-                        label={q.questionText}
-                        value={formData.answers[q.questionId]}
-                        onValueChange={handleAnswerChange(q.questionId)}
-                        placeholder="speak your mind..."
-                    />
-                ))}
             </VStack>
             <SurveyFormFooter
                 isSubmitting={isSubmitting}
