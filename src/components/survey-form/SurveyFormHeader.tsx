@@ -1,19 +1,32 @@
-import { Center, Text } from "@chakra-ui/react";
+import { Box, HStack, Image, Text } from "@chakra-ui/react";
 
 const SurveyFormHeader = () => {
     return (
-        <Center
+        <HStack
             w={"100%"}
             bg={"palette.room"}
             h={"48px"}
+            px={"16px"}
+            gap={"16px"}
+            py={"10px"}
         >
-            <Text
-                color={"palette.life"}
-                textStyle={"blaze"}
+            <Image
+                src='/logo_w_border.png'
+                boxSize={"24px"}
+            />
+            <HStack
+                flex={1}
+                justifyContent={"center"}
             >
-                ALGC — Reflect on 2026
-            </Text>
-        </Center>
+                <Text
+                    color={"palette.life"}
+                    textStyle={"blaze"}
+                >
+                    Reflect on 2026
+                </Text>
+            </HStack>
+            <Box w={"20px"} />
+        </HStack>
     );
 }
 

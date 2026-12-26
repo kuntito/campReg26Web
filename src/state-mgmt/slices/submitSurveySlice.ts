@@ -1,5 +1,5 @@
 import { StateCreator } from "zustand";
-import { SubmitSurveyResponseRequest } from "../../apiClient/survey.types";
+import { SubmitSurveyResponseRequest, SurveyResponseItem } from "../../apiClient/survey.types";
 import { yc26DataSource } from "../../apiClient/yc26DataSource";
 
 export type SubmitSurveyStatus =
@@ -11,16 +11,33 @@ export type SubmitSurveyStatus =
         reason: string;
     }
 
+export type FetchResponsesStatus =
+    | { kind: 'idle' }
+    | { kind: 'fetching' }
+    | { kind: 'success' }
+    | { kind: 'error' }
+
 export interface SubmitSurveySlice {
     submitSurveyStatus: SubmitSurveyStatus;
-    submitSurvey: (reqBody: SubmitSurveyResponseRequest) => Promise<void>;
+    submitSurvey: (
+        reqBody: SubmitSurveyResponseRequest,
+        branchName: string,
+        questionTexts: Record<number, string>,
+    ) => Promise<void>;
     resetSubmitSurveyStatus: () => void;
+
+    fetchResponsesStatus: FetchResponsesStatus;
+    surveyResponses: SurveyResponseItem[];
+    fetchSurveyResponses: () => Promise<void>;
 }
 
-export const createSubmitSurveySlice: StateCreator<SubmitSurveySlice> = (
-    set
-) => {
-    const submitSurvey = async (reqBody: SubmitSurveyResponseRequest) => {
+export const createSubmitSurveySlice: StateCreator<SubmitSurveySlice> = (set, get) => {
+
+    const submitSurvey = async (
+        reqBody: SubmitSurveyResponseRequest,
+        branchName: string,
+        questionTexts: Record<number, string>,
+    ) => {
         set({ submitSurveyStatus: { kind: 'awaiting response' } });
 
         const res = await yc26DataSource.submitSurveyResponse(reqBody);
@@ -36,16 +53,52 @@ export const createSubmitSurveySlice: StateCreator<SubmitSurveySlice> = (
             return;
         }
 
-        set({ submitSurveyStatus: { kind: 'success' } });
+        const submissionId = crypto.randomUUID();
+        const now = new Date().toISOString();
+
+        const newItems: SurveyResponseItem[] = reqBody.answers.map(a => ({
+            responseId: -1,
+            submissionId: submissionId,
+            ibadanBranchId: reqBody.ibadanBranchId,
+            branchName: branchName,
+            questionText: questionTexts[a.questionId],
+            answer: a.answer,
+            createdAt: now,
+        }));
+
+        set({
+            submitSurveyStatus: { kind: 'success' },
+            surveyResponses: [...newItems, ...get().surveyResponses],
+        });
     };
 
     const resetSubmitSurveyStatus = () => {
         set({ submitSurveyStatus: { kind: 'idle' } });
     };
 
+    const fetchSurveyResponses = async () => {
+        set({ fetchResponsesStatus: { kind: 'fetching' } });
+
+        const res = await yc26DataSource.getSurveyResponses();
+
+        if (res == null || !res.success) {
+            set({ fetchResponsesStatus: { kind: 'error' } });
+            return;
+        }
+
+        set({
+            fetchResponsesStatus: { kind: 'success' },
+            surveyResponses: res.responses,
+        });
+    };
+
     return {
         submitSurveyStatus: { kind: 'idle' },
         submitSurvey,
         resetSubmitSurveyStatus,
+
+        fetchResponsesStatus: { kind: 'idle' },
+        surveyResponses: [],
+        fetchSurveyResponses,
     };
 }

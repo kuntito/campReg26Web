@@ -22,7 +22,7 @@ const SurveyForm = ({
 
     return (
         <VStack
-            gap={0}
+            gap={4}
             h={"100%"}
             w={"100%"}
         >

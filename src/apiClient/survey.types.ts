@@ -42,6 +42,7 @@ export type SubmitSurveyResponseResponse =
 
 export type SurveyResponseItem = {
     responseId: number;
+    submissionId: string;
     ibadanBranchId: number;
     branchName: string;
     questionText: string;

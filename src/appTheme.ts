@@ -11,7 +11,8 @@ const colors = {
         lifeAlpha: '#FFFFFFE6', // CC is 80% opacity
         raze: '#68B439',
         skylar: '#8B8988',
-        unit: '#3A3339'
+        unit: '#3A3339',
+        lines: '#E2E8F0',
     }
 }
 

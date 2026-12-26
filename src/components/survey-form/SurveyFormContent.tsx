@@ -57,7 +57,19 @@ const SurveyFormContent = ({
             })),
         };
 
-        submitSurvey(reqBody);
+        const branchName = branches.find(
+            b => b.ibadanBranchId === formData.ibadanBranchId
+        )!.ibadanBranchName;
+    
+        const questionTexts: Record<number, string> = Object.fromEntries(
+            questions.map(q => [q.questionId, q.questionText])
+        );
+    
+        submitSurvey(
+            reqBody,
+            branchName,
+            questionTexts
+        );
     };
 
     const toast = useToast();
