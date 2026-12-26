@@ -9,7 +9,7 @@ import DownloadPage from './components/DownloadPage';
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
     <ChakraProvider theme={appTheme}>
-        <DownloadPage />
+        <RouterProvider router={appScreenRouter} />
     </ChakraProvider>
   </React.StrictMode>,
 )

@@ -2,6 +2,7 @@ import { ReqBodyAddCamperPhoneNumber } from "./addCamperPhoneNumber/addCamperPho
 import { safeApiCall } from "./helpers";
 import { CamperDetailsReqBody } from "./registerCamper/registerCamper.types";
 import { CoordDetailsReqBody } from "./registerCoordinator/registerCoordinator.types";
+import { SubmitSurveyResponseRequest } from "./survey.types";
 import yc26ApiClient from "./yc26ApiClient";
 
 export const yc26DataSource = {
@@ -32,5 +33,17 @@ export const yc26DataSource = {
     addPhoneNumber: (reqBody: ReqBodyAddCamperPhoneNumber) => safeApiCall(
         () => yc26ApiClient.addPhoneNumber(reqBody),
         "adds phone number to campers info"
-    )
+    ),
+    getSurveyFormData: () => safeApiCall(
+        () => yc26ApiClient.getSurveyFormData(),
+        "gets the questions and branches for the survey form"
+    ),
+    submitSurveyResponse: (reqBody: SubmitSurveyResponseRequest) => safeApiCall(
+        () => yc26ApiClient.submitSurveyResponse(reqBody),
+        "submits a survey response"
+    ),
+    getSurveyResponses: () => safeApiCall(
+        () => yc26ApiClient.getSurveyResponses(),
+        "gets all survey responses"
+    ),
 };

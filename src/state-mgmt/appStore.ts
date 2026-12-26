@@ -6,7 +6,8 @@ import { createCamperRegStatusSlice, CamperRegStatusSlice } from "./slices/regSt
 import { createRegCoordSlice, RegCoordSlice } from "./slices/regCoordSlice";
 import { CoordRegFormSlice, createCoordRegFormSlice } from "./slices/coordinatorRegFormSlice";
 import { createAddPhoneNumberSlice, SliceAddPhoneNumber } from "./slices/sliceAddPhoneNumberSlice";
-
+import { createSurveyFormDataSlice, SurveyFormDataSlice } from "./slices/surveyFormDataSlice";
+import { createSubmitSurveySlice, SubmitSurveySlice } from "./slices/submitSurveySlice";
 
 type AppStore = 
     CampersRegFormSlice 
@@ -15,7 +16,9 @@ type AppStore =
     & CamperRegStatusSlice
     & RegCoordSlice
     & CoordRegFormSlice
-    & SliceAddPhoneNumber;
+    & SliceAddPhoneNumber
+    & SurveyFormDataSlice
+    & SubmitSurveySlice;
 
 const useAppStore = create<AppStore>()(
     (...args) => {
@@ -26,6 +29,8 @@ const useAppStore = create<AppStore>()(
         const regCoordSlice = createRegCoordSlice(...args);
         const coordRegFormSlice = createCoordRegFormSlice(...args);
         const sliceAddPhoneNumber = createAddPhoneNumberSlice(...args);
+        const surveyFormDataSlice = createSurveyFormDataSlice(...args);
+        const submitSurveySlice = createSubmitSurveySlice(...args);
         
         return {
             ...regFormSlice,
@@ -35,6 +40,8 @@ const useAppStore = create<AppStore>()(
             ...regCoordSlice,
             ...coordRegFormSlice,
             ...sliceAddPhoneNumber,
+            ...surveyFormDataSlice,
+            ...submitSurveySlice,
         }
     }
 )

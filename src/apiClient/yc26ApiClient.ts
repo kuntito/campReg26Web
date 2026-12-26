@@ -6,6 +6,7 @@ import { GetRegDropdownsResponse } from "./getRegDropdowns/getRegDropdowns.types
 import { GetRegStatusResponse } from "./getRegStatus/getRegStatus.types";
 import { CamperDetailsReqBody, RegisterCamperResponse } from "./registerCamper/registerCamper.types";
 import { CoordDetailsReqBody, RegisterCoordinatorResponse } from "./registerCoordinator/registerCoordinator.types";
+import { GetSurveyQuestionsResponse, SubmitSurveyResponseRequest, SubmitSurveyResponseResponse, GetSurveyResponsesResponse } from "./survey.types";
 
 const BASE_URL = envConfig.VITE_YC26_API_BASE_URL;
 const yc26ApiClient = {
@@ -107,7 +108,47 @@ const yc26ApiClient = {
             }
         )
         return res.json();
-    }
+    },
+    getSurveyFormData: async (): Promise<GetSurveyQuestionsResponse> => {
+        const url = `${BASE_URL}/api/yc26/survey/questions`;
+        const res = await fetch(
+            url,
+            {
+                headers: { 'ngrok-skip-browser-warning': 'true' }
+            }
+        );
+    
+        return res.json();
+    },
+    submitSurveyResponse: async (
+        reqBody: SubmitSurveyResponseRequest,
+    ): Promise<SubmitSurveyResponseResponse> => {
+        const url = `${BASE_URL}/api/yc26/survey/respond`;
+        const res = await fetch(
+            url,
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'ngrok-skip-browser-warning': 'true',
+                },
+                body: JSON.stringify(reqBody),
+            }
+        );
+    
+        return res.json();
+    },
+    getSurveyResponses: async (): Promise<GetSurveyResponsesResponse> => {
+        const url = `${BASE_URL}/api/yc26/survey/responses`;
+        const res = await fetch(
+            url,
+            {
+                headers: { 'ngrok-skip-browser-warning': 'true' }
+            }
+        );
+    
+        return res.json();
+    },
 }
 
 export default yc26ApiClient;
