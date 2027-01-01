@@ -26,11 +26,12 @@ const SurveyResponsesContent = () => {
     const submissions = useMemo(() => {
         const groupedResponses = groupBySubmission(surveyResponses);
 
-        if (branchFilter == null)
-            return groupedResponses;
+        const filtered = branchFilter == null
+            ? groupedResponses
+            : groupedResponses.filter(s => s.ibadanBranchId === branchFilter);
 
-        return groupedResponses.filter(
-            s => s.ibadanBranchId === branchFilter
+        return filtered.sort(
+            (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
         );
     }, [surveyResponses, branchFilter]);
 
